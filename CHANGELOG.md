@@ -6,6 +6,27 @@ All notable changes to `phil/contracts-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-29
+
+**When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which
+brings the keys to `utf8mb4_bin` and keeps every row. See [Upgrading from 0.1](doc/installation.md#upgrading-from-01).
+On PostgreSQL, there is nothing to run.
+
+### Changed
+
+- The development requirements accept `phil/privacy-bundle` 0.7, the minor version its main branch opens, as well as
+  0.6.
+- `doctrine/dbal` moves from the development requirements to the requirements: the listener of the keys reads its
+  platforms. The ORM already installs it.
+- Accepts `phil/ddd-bundle` 0.6, the minor version its main branch opens, as well as 0.5.
+
+### Security
+
+- On MySQL and MariaDB, the export of the data of `ann` no longer holds the contracts and the signatures of `Ann`: these
+  columns set no collation, so that they folded case and accents. `BinaryKeysListener` gives them `utf8mb4_bin`.
+- The contracts of a party and the signatures of a person are never read under an identifier that differs by final
+  spaces only, which `utf8mb4_bin` ignores.
+
 ## 0.1.0-alpha - 2026-12-18
 
 ### Added
